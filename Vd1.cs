@@ -1,15 +1,5 @@
-// Chương trình quản lý trường học cực kỳ BAD CODE
-// Lưu ý: code này chỉ để sinh viên phân tích, KHÔNG nên dùng thật
-// Tất cả dữ liệu lưu trữ trong ArrayList<String> dạng "id|name|field1|field2|..."
-
-import java.util.*;
-
-public class BadSchoolProgram {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        // Danh sách dữ liệu: lưu sinh viên, giáo viên, môn học, đăng ký, điểm...
-        ArrayList<String> students = new ArrayList<String>();
+c giáo viên, môn học, đăng ký, điểm...
+        ArrayLista<String> students = new ArrayList<String>();
         ArrayList<String> teachers = new ArrayList<String>();
         ArrayList<String> courses = new ArrayList<String>();
         ArrayList<String> enrollments = new ArrayList<String>();
