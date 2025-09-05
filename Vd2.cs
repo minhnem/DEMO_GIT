@@ -1,7 +1,5 @@
-// BadSchoolProgram.cs
-// Chương trình quản lý trường học bằng C# cực kỳ BAD CODE
-// Gồm: Sinh viên, Giáo viên, Môn học, Đăng ký, Điểm
-// Tất cả lưu bằng List<string> kiểu "id|field1|field2|..."
+// đây là chương trình quản lý trường học đã sửa lại
+
 
 using System;
 using System.Collections.Generic;
@@ -38,7 +36,7 @@ public class BadSchoolProgram
         }
     }
 
-    static void manageStudents()
+    static void QuanLySinhVien()
     {
         int smenu = 0;
         while (smenu != 9)
@@ -69,7 +67,7 @@ public class BadSchoolProgram
         }
     }
 
-    static void addStudent()
+    static void themSinhVien()
     {
         Console.Write("Nhap id: ");
         string id = Console.ReadLine();
@@ -82,7 +80,7 @@ public class BadSchoolProgram
         students.Add(id + "|" + name + "|" + age + "|" + gpa);
     }
 
-    static void removeStudent()
+    static void xoaSinhVien()
     {
         Console.Write("Nhap id can xoa: ");
         string id = Console.ReadLine();
@@ -97,7 +95,7 @@ public class BadSchoolProgram
         }
     }
 
-    static void updateStudent()
+    static void capNhatSinhVien()
     {
         Console.Write("Nhap id can cap nhat: ");
         string id = Console.ReadLine();
@@ -117,7 +115,7 @@ public class BadSchoolProgram
         }
     }
 
-    static void getAllStudent()
+    static void layTatCaSinhVien()
     {
         foreach (var s in students)
         {
@@ -126,7 +124,7 @@ public class BadSchoolProgram
         }
     }
 
-    static void findStudentByName()
+    static void timSinhVienTheoTen()
     {
         Console.Write("Nhap ten: ");
         string name = Console.ReadLine();
@@ -140,7 +138,7 @@ public class BadSchoolProgram
         }
     }
 
-    static void findStudentGood()
+    static void timSinhVienGioi()
     {
         foreach (var s in students)
         {
@@ -152,7 +150,7 @@ public class BadSchoolProgram
         }
     }
 
-    static void sortStudentByName()
+    static void XapXepSinhVienTheoTen()
     {
         for (int i = 0; i < students.Count; i++)
         {
@@ -171,7 +169,7 @@ public class BadSchoolProgram
         Console.WriteLine("Da sap xep theo ten.");
     }
 
-    static void sortStudentByGPA()
+    static void xapXepSinhVienTheoGPA()
     {
         for (int i = 0; i < students.Count; i++)
         {
