@@ -1,230 +1,100 @@
-c giáo viên, môn học, đăng ký, điểm...
-        ArrayLista<String> students = new ArrayList<String>();
+// Chương trình quản lý trường học cực kỳ BAD CODE
+// Lưu ý: code này chỉ để sinh viên phân tích, KHÔNG nên dùng thật
+// Tất cả dữ liệu lưu trữ trong ArrayList<String> dạng "id|name|field1|field2|..."
+
+import java.util.*;
+
+public class BadSchoolProgram {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Danh sách dữ liệu: lưu sinh viên, giáo viên, môn học, đăng ký, điểm...
+        ArrayList<String> students = new ArrayList<String>();
         ArrayList<String> teachers = new ArrayList<String>();
         ArrayList<String> courses = new ArrayList<String>();
         ArrayList<String> enrollments = new ArrayList<String>();
         ArrayList<String> grades = new ArrayList<String>();
 
         int menu = 0;
-        while (menu != 99) {
-            System.out.println("============= MENU CHINH =============");
-            System.out.println("1. Quan ly Sinh vien");
-            System.out.println("2. Quan ly Giao vien");
-            System.out.println("3. Quan ly Mon hoc");
-            System.out.println("4. Quan ly Dang ky hoc");
-            System.out.println("5. Quan ly Diem");
-            System.out.println("6. Bao cao tong hop");
-            System.out.println("99. Thoat");
-            System.out.print("Nhap lua chon: ");
-            menu = sc.nextInt(); sc.nextLine();
+        while (menu != 9) {
+            showMainMenu();
+            menu = readInt("Chọn: ");
 
-            if (menu == 1) {
-                manageStudents();
-
-            } else if (menu == 2) {
-                int tmenu = 0;
-                while (tmenu != 9) {
-                    System.out.println("--- QUAN LY GIAO VIEN ---");
-                    System.out.println("1. Them GV");
-                    System.out.println("2. Xoa GV");
-                    System.out.println("3. Cap nhat GV");
-                    System.out.println("4. Hien thi GV");
-                    System.out.println("9. Quay lai");
-                    tmenu = sc.nextInt(); sc.nextLine();
-                    if (tmenu == 1) {
-                        System.out.print("Nhap id GV: ");
-                        String id = sc.nextLine();
-                        System.out.print("Nhap ten GV: ");
-                        String name = sc.nextLine();
-                        System.out.print("Nhap chuyen mon: ");
-                        String major = sc.nextLine();
-                        teachers.add(id + "|" + name + "|" + major);
-                    } else if (tmenu == 2) {
-                        System.out.print("Nhap id GV can xoa: ");
-                        String id = sc.nextLine();
-                        for (int i = 0; i < teachers.size(); i++) {
-                            String[] p = teachers.get(i).split("\\|");
-                            if (p[0].equals(id)) {
-                                teachers.remove(i);
-                                break;
-                            }
-                        }
-                    } else if (tmenu == 3) {
-                        System.out.print("Nhap id GV cap nhat: ");
-                        String id = sc.nextLine();
-                        for (int i = 0; i < teachers.size(); i++) {
-                            String[] p = teachers.get(i).split("\\|");
-                            if (p[0].equals(id)) {
-                                System.out.print("Nhap ten moi: ");
-                                String name = sc.nextLine();
-                                System.out.print("Nhap chuyen mon moi: ");
-                                String major = sc.nextLine();
-                                teachers.set(i, id + "|" + name + "|" + major);
-                            }
-                        }
-                    } else if (tmenu == 4) {
-                        for (int i = 0; i < teachers.size(); i++) {
-                            String[] p = teachers.get(i).split("\\|");
-                            System.out.println("ID:" + p[0] + " Name:" + p[1] + " Major:" + p[2]);
-                        }
-                    }
-                }
-
-            } else if (menu == 3) {
-                // Quản lý môn học (copy-paste nữa)
-                int cmenu = 0;
-                while (cmenu != 9) {
-                    System.out.println("--- QUAN LY MON HOC ---");
-                    System.out.println("1. Them MH");
-                    System.out.println("2. Xoa MH");
-                    System.out.println("3. Cap nhat MH");
-                    System.out.println("4. Hien thi MH");
-                    System.out.println("9. Quay lai");
-                    cmenu = sc.nextInt(); sc.nextLine();
-                    if (cmenu == 1) {
-                        System.out.print("Nhap id MH: ");
-                        String id = sc.nextLine();
-                        System.out.print("Nhap ten MH: ");
-                        String name = sc.nextLine();
-                        System.out.print("Nhap so tin chi: ");
-                        int tc = sc.nextInt(); sc.nextLine();
-                        courses.add(id + "|" + name + "|" + tc);
-                    } else if (cmenu == 2) {
-                        System.out.print("Nhap id MH can xoa: ");
-                        String id = sc.nextLine();
-                        for (int i = 0; i < courses.size(); i++) {
-                            String[] p = courses.get(i).split("\\|");
-                            if (p[0].equals(id)) {
-                                courses.remove(i);
-                                break;
-                            }
-                        }
-                    } else if (cmenu == 3) {
-                        System.out.print("Nhap id MH cap nhat: ");
-                        String id = sc.nextLine();
-                        for (int i = 0; i < courses.size(); i++) {
-                            String[] p = courses.get(i).split("\\|");
-                            if (p[0].equals(id)) {
-                                System.out.print("Nhap ten moi: ");
-                                String name = sc.nextLine();
-                                System.out.print("Nhap tin chi moi: ");
-                                int tc = sc.nextInt(); sc.nextLine();
-                                courses.set(i, id + "|" + name + "|" + tc);
-                            }
-                        }
-                    } else if (cmenu == 4) {
-                        for (int i = 0; i < courses.size(); i++) {
-                            String[] p = courses.get(i).split("\\|");
-                            System.out.println("ID:" + p[0] + " Name:" + p[1] + " TinChi:" + p[2]);
-                        }
-                    }
-                }
-            }
-
-            else if (menu == 4) {
-                // Quản lý đăng ký học (spaghetti cực mạnh)
-                int emenu = 0;
-                while (emenu != 9) {
-                    System.out.println("--- QUAN LY DANG KY HOC ---");
-                    System.out.println("1. Dang ky mon hoc");
-                    System.out.println("2. Huy dang ky");
-                    System.out.println("3. Xem tat ca dang ky");
-                    System.out.println("9. Quay lai");
-                    emenu = sc.nextInt(); sc.nextLine();
-                    if (emenu == 1) {
-                        System.out.print("Nhap id SV: ");
-                        String sid = sc.nextLine();
-                        System.out.print("Nhap id MH: ");
-                        String cid = sc.nextLine();
-                        enrollments.add(sid + "|" + cid);
-                    } else if (emenu == 2) {
-                        System.out.print("Nhap id SV: ");
-                        String sid = sc.nextLine();
-                        System.out.print("Nhap id MH: ");
-                        String cid = sc.nextLine();
-                        for (int i = 0; i < enrollments.size(); i++) {
-                            String[] p = enrollments.get(i).split("\\|");
-                            if (p[0].equals(sid) && p[1].equals(cid)) {
-                                enrollments.remove(i);
-                                break;
-                            }
-                        }
-                    } else if (emenu == 3) {
-                        for (int i = 0; i < enrollments.size(); i++) {
-                            String[] p = enrollments.get(i).split("\\|");
-                            System.out.println("SV: " + p[0] + " dang ky MH: " + p[1]);
-                        }
-                    }
-                }
-            }
-
-            else if (menu == 5) {
-                // Quản lý điểm (trùng lặp vô hạn)
-                int gmenu = 0;
-                while (gmenu != 9) {
-                    System.out.println("--- QUAN LY DIEM ---");
-                    System.out.println("1. Nhap diem");
-                    System.out.println("2. Cap nhat diem");
-                    System.out.println("3. Hien thi diem");
-                    System.out.println("9. Quay lai");
-                    gmenu = sc.nextInt(); sc.nextLine();
-                    if (gmenu == 1) {
-                        System.out.print("Nhap id SV: ");
-                        String sid = sc.nextLine();
-                        System.out.print("Nhap id MH: ");
-                        String cid = sc.nextLine();
-                        System.out.print("Nhap diem: ");
-                        double d = sc.nextDouble(); sc.nextLine();
-                        grades.add(sid + "|" + cid + "|" + d);
-                    } else if (gmenu == 2) {
-                        System.out.print("Nhap id SV: ");
-                        String sid = sc.nextLine();
-                        System.out.print("Nhap id MH: ");
-                        String cid = sc.nextLine();
-                        for (int i = 0; i < grades.size(); i++) {
-                            String[] p = grades.get(i).split("\\|");
-                            if (p[0].equals(sid) && p[1].equals(cid)) {
-                                System.out.print("Nhap diem moi: ");
-                                double d = sc.nextDouble(); sc.nextLine();
-                                grades.set(i, sid + "|" + cid + "|" + d);
-                            }
-                        }
-                    } else if (gmenu == 3) {
-                        for (int i = 0; i < grades.size(); i++) {
-                            String[] p = grades.get(i).split("\\|");
-                            System.out.println("SV:" + p[0] + " MH:" + p[1] + " Diem:" + p[2]);
-                        }
-                    }
-                }
-            }
-
-            else if (menu == 6) {
-                // Báo cáo tổng hợp (spaghetti cực đỉnh)
-                System.out.println("=== BAO CAO ===");
-                for (int i = 0; i < students.size(); i++) {
-                    String[] s = students.get(i).split("\\|");
-                    System.out.println("Sinh vien: " + s[1]);
-                    for (int j = 0; j < enrollments.size(); j++) {
-                        String[] e = enrollments.get(j).split("\\|");
-                        if (e[0].equals(s[0])) {
-                            for (int k = 0; k < courses.size(); k++) {
-                                String[] c = courses.get(k).split("\\|");
-                                if (c[0].equals(e[1])) {
-                                    System.out.print(" - Mon hoc: " + c[1]);
-                                    for (int m = 0; m < grades.size(); m++) {
-                                        String[] g = grades.get(m).split("\\|");
-                                        if (g[0].equals(s[0]) && g[1].equals(c[0])) {
-                                            System.out.print(" | Diem: " + g[2]);
-                                        }
-                                    }
-                                    System.out.println();
-                                }
-                            }
-                        }
-                    }
-                }
+            switch (menu) {
+                case 1 -> manageStudents();
+                case 2 -> manageTeachers();
+                case 3 -> manageCourses();
+                case 4 -> manageEnrollments();
+                case 5 -> manageGrades();
+                case 6 -> showReport();
+                case 9 -> System.out.println("Thoát chương trình.");
+                default -> System.out.println("Lựa chọn không hợp lệ.");
             }
         }
+    }
+
+    // ================= MENU CHÍNH =================
+    private static void showMainMenu() {
+        System.out.println("=== MENU CHÍNH ===");
+        System.out.println("1. Quản lý sinh viên");
+        System.out.println("2. Quản lý giáo viên");
+        System.out.println("3. Quản lý môn học");
+        System.out.println("4. Quản lý đăng ký học");
+        System.out.println("5. Quản lý điểm");
+        System.out.println("6. Báo cáo tổng hợp");
+        System.out.println("9. Thoát");
+    }
+
+    // ================= QUẢN LÝ GIÁO VIÊN =================
+    private static void manageTeachers() {
+        int tmenu = 0;
+        while (tmenu != 9) {
+            System.out.println("--- QUẢN LÝ GIÁO VIÊN ---");
+            System.out.println("1. Thêm GV");
+            System.out.println("2. Xóa GV");
+            System.out.println("3. Cập nhật GV");
+            System.out.println("4. Hiển thị GV");
+            System.out.println("9. Quay lại");
+            tmenu = readInt("Chọn: ");
+
+            switch (tmenu) {
+                case 1 -> addTeacher();
+                case 2 -> removeTeacher();
+                case 3 -> updateTeacher();
+                case 4 -> showTeachers();
+            }
+        }
+    }
+
+    private static void addTeacher() {
+        String id = readLine("Nhập id GV: ");
+        String name = readLine("Nhập tên GV: ");
+        String major = readLine("Nhập chuyên môn: ");
+        teachers.add(id + "|" + name + "|" + major);
+    }
+
+    private static void removeTeacher() {
+        String id = readLine("Nhập id GV cần xóa: ");
+        teachers.removeIf(t -> t.split("\\|")[0].equals(id));
+    }
+
+    private static void updateTeacher() {
+        String id = readLine("Nhập id GV cập nhật: ");
+        for (int i = 0; i < teachers.size(); i++) {
+            String[] p = teachers.get(i).split("\\|");
+            if (p[0].equals(id)) {
+                String name = readLine("Nhập tên mới: ");
+                String major = readLine("Nhập chuyên môn mới: ");
+                teachers.set(i, id + "|" + name + "|" + major);
+            }
+        }
+    }
+
+    private static void showTeachers() {
+        teachers.forEach(t -> {
+            String[] p = t.split("\\|");
+            System.out.println("ID:" + p[0] + " Name:" + p[1] + " Major:" + p[2]);
+        });
     }
 
     static void manageStudents()
